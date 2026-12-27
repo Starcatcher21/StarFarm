@@ -10,7 +10,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+//? if neoforge {
 import net.neoforged.bus.api.IEventBus;
+//? }
 
 public class ItemGroup {
     public static final Registration<CreativeModeTab> TAB = new Registration<>(StarFarm.MOD_ID, BuiltInRegistries.CREATIVE_MODE_TAB);

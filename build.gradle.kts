@@ -85,8 +85,6 @@ java {
 
 
 dependencies {
-    val archVer = project.mod.prop("architectury_api_version")
-
     when {
         project.mod.isFabric -> {
             implementation("com.github.starcatcher21.starlib:${project.mod.prop("starlib_version")}-${stonecutter.current.version}:fabric@jar")
