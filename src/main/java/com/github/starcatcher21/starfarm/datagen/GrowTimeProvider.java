@@ -49,6 +49,11 @@ public class GrowTimeProvider extends GrowTimeDataProvider {
             Blocks.PITCHER_CROP.defaultBlockState(),
             10
     );
+    public static final GrowTime SWEETBERRY = new GrowTime(
+            Blocks.SWEET_BERRY_BUSH.defaultBlockState(),
+            7,
+            5
+    );
 
     @Override
     protected void addGrowTime(BiConsumer<Identifier, GrowTime> exporter, HolderLookup.Provider registries) {
@@ -83,6 +88,10 @@ public class GrowTimeProvider extends GrowTimeDataProvider {
         exporter.accept(
                 Identifier.fromNamespaceAndPath(StarFarm.MOD_ID, "pitcherplant"),
                 PITCHERPLANT
+        );
+        exporter.accept(
+                Identifier.fromNamespaceAndPath(StarFarm.MOD_ID, "sweetberry"),
+                SWEETBERRY
         );
     }
 }

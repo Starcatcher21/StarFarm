@@ -96,6 +96,16 @@ public abstract class PitcherplantMixin implements CropInterface {
         return 7;
     }
 
+    @Override
+    public int starfarm$regrowTime(BlockState state, ServerLevel level, BlockPos pos) {
+        for (GrowTime gt : GrowTime.list) {
+            if (state.getBlock().equals(gt.PLANT.getBlock())) {
+                return gt.REGROWTIME;
+            }
+        }
+        return 0;
+    }
+
     @Unique
     private void starfarm$grow(ServerLevel level, BlockState lowerState, BlockPos lowerPos, int increase) {
         int updatedAge = Math.min((Integer)lowerState.getValue(AGE) + increase, 4);

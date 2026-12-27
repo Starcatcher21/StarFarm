@@ -40,8 +40,8 @@ public class StarFarm /*? if fabric {*/ /*implements ModInitializer *//*?}*/ {
                 net.neoforged.neoforge.data.event.GatherDataEvent.Client.class,
                 NeoForgeDataGenerator::gatherClientData
         );
-        Blocks.init();
-        ItemGroup.init();
+        Blocks.init(modEventBus);
+        ItemGroup.init(modEventBus);
         modEventBus.addListener(StarFarm::registerDatapackRegistries);
     }
 

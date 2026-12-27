@@ -89,15 +89,10 @@ dependencies {
 
     when {
         project.mod.isFabric -> {
-            implementation("dev.architectury:architectury:${archVer}")
-            api("dev.architectury:architectury-fabric:${archVer}")
             implementation("com.github.starcatcher21.starlib:${project.mod.prop("starlib_version")}-${stonecutter.current.version}:fabric@jar")
             api("teamreborn:energy:${project.mod.prop("energy")}")
         }
         stonecutter.current.project.endsWith("-neoforge") -> {
-            implementation("dev.architectury:architectury-neoforge:$archVer") {
-                exclude(group = "dev.architectury", module = "architectury")
-            }
             implementation("com.github.starcatcher21.starlib:${project.mod.prop("starlib_version")}-${stonecutter.current.version}:neoforge@jar")
         }
     }

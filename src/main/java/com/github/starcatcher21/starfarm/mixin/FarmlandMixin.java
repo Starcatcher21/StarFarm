@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.PitcherCropBlock;
 import net.minecraft.world.level.block.StemBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -62,6 +63,10 @@ public abstract class FarmlandMixin {
                 }
                 if (block.getBlock() instanceof PitcherCropBlock pcb) {
                     CropInterface cropinterface = (CropInterface) pcb;
+                    cropinterface.starfarm$daily(block, level, pos.above());
+                }
+                if (block.getBlock() instanceof SweetBerryBushBlock sbb) {
+                    CropInterface cropinterface = (CropInterface) sbb;
                     cropinterface.starfarm$daily(block, level, pos.above());
                 }
             }

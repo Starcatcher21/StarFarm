@@ -78,4 +78,14 @@ public class CropMixin implements CropInterface {
         }
         return 7;
     }
+
+    @Override
+    public int starfarm$regrowTime(BlockState state, ServerLevel level, BlockPos pos) {
+        for (GrowTime gt : GrowTime.list) {
+            if (state.getBlock().equals(gt.PLANT.getBlock())) {
+                return gt.REGROWTIME;
+            }
+        }
+        return 0;
+    }
 }

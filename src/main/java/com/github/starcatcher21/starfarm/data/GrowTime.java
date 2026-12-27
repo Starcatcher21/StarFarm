@@ -14,7 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public class GrowTime {
     public static final Codec<GrowTime> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BlockState.CODEC.fieldOf("plant").forGetter(GrowTime::getPlant),
-            Codec.INT.fieldOf("growTime").forGetter(GrowTime::getGrowTime)
+            Codec.INT.fieldOf("growTime").forGetter(GrowTime::getGrowTime),
+            Codec.INT.optionalFieldOf("regrowTime", 0).forGetter(GrowTime::getRegrowTime)
     ).apply(instance, GrowTime::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, GrowTime> PACKET_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC);
@@ -22,6 +23,7 @@ public class GrowTime {
 
     public final BlockState PLANT;
     public final int GROWTIME;
+    public final int REGROWTIME;
 
     private BlockState getPlant() {
         return this.PLANT;
@@ -31,10 +33,19 @@ public class GrowTime {
         return this.GROWTIME;
     }
 
-    public GrowTime(BlockState plant, int growTime) {
+    private int getRegrowTime() {
+        return this.REGROWTIME;
+    }
+
+    public GrowTime(BlockState plant, int growTime, int regrowTime) {
         PLANT = plant;
         GROWTIME = growTime;
+        REGROWTIME = regrowTime;
         list.add(this);
+    }
+
+    public GrowTime(BlockState plant, int growTime) {
+        this(plant, growTime, 0);
     }
 
     public boolean gen(Level world, BlockPos pos) {
